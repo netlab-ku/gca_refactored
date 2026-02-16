@@ -1,0 +1,53 @@
+site_name: gca Documentation
+site_description: Graph-based Cellular Automata (gca) package docs
+site_url: ""
+repo_url: ""
+theme:
+  name: material
+  features:
+    - navigation.instant
+    - navigation.sections
+    - navigation.expand
+    - toc.integrate
+    - content.code.copy
+markdown_extensions:
+  - admonition
+  - footnotes
+  - pymdownx.superfences
+  - pymdownx.highlight
+  - pymdownx.inlinehilite
+  - pymdownx.details
+  - toc:
+      permalink: true
+plugins:
+  - search
+  - mkdocstrings:
+      handlers:
+        python:
+          options:
+            show_source: true
+            show_root_heading: true
+            heading_level: 2
+nav:
+  - Home: index.md
+  - Concepts:
+      - Overview: 01_overview.md
+      - Data inputs: 02_data_inputs.md
+      - CLI: 03_cli.md
+      - Simulation: 04_simulation.md
+      - Mutations: 05_mutations.md
+      - Modules: 06_modules.md
+      - Drug modules: 07_drug_modules.md
+      - Outputs: 09_outputs.md
+  - API Reference:
+      - gca.io.loaders: api/io_loaders.md
+      - gca.graph.reference: api/graph_reference.md
+      - gca.sim.estimator: api/sim_estimator.md
+      - gca.sim.engine: api/sim_engine.md
+      - gca.sim.baseline: api/sim_baseline.md
+      - gca.sim.mutation: api/sim_mutation.md
+      - gca.modules.extract: api/modules_extract.md
+      - gca.modules.drug_modules: api/modules_drug_modules.md
+  - Extending:
+      - Dynamic edge gating: 10_extending_dynamic_edges.md
+  - Troubleshooting: 11_troubleshooting.md
