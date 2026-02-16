@@ -2,7 +2,9 @@ from __future__ import annotations
 from dataclasses import dataclass
 from pathlib import Path
 import json
+import os
 from typing import Any, Dict, Optional
+
 
 @dataclass(frozen=True)
 class Paths:
@@ -15,6 +17,7 @@ class Paths:
     def from_root(root: Path, raw_data: str = "raw_data", outputs: str = "outputs") -> "Paths":
         return Paths(root=root, raw_data=root / raw_data, outputs=root / outputs)
 
+
 @dataclass(frozen=True)
 class SimConfig:
     iterations: int = 30
@@ -23,6 +26,7 @@ class SimConfig:
     n_jobs: int = -1
     seed: int = 42
 
+
 @dataclass(frozen=True)
 class Config:
     paths: Paths
@@ -30,8 +34,20 @@ class Config:
 
     @staticmethod
     def load(path: Path) -> "Config":
-        """Load config from JSON (keeps dependencies minimal)."""
-        obj = json.loads(path.read_text())
+        """Load config from a JSON file.
+
+        Example JSON::
+
+            {
+              "paths": {"root": ".", "raw_data": "raw_data", "outputs": "outputs"},
+              "sim":   {"iterations": 30, "mutations_at": 15, "exp_thr": 0.585, "seed": 42}
+            }
+        """
+        try:
+            obj = json.loads(path.read_text())
+        except json.JSONDecodeError as exc:
+            raise SystemExit(f"Error: config file {path} is not valid JSON: {exc}") from exc
+
         root = Path(obj.get("paths", {}).get("root", ".")).resolve()
         raw_data = obj.get("paths", {}).get("raw_data", "raw_data")
         outputs = obj.get("paths", {}).get("outputs", "outputs")
@@ -44,3 +60,8 @@ class Config:
             seed=int(sim_obj.get("seed", 42)),
         )
         return Config(paths=Paths.from_root(root, raw_data=raw_data, outputs=outputs), sim=sim)
+
+    @staticmethod
+    def default(root: Path) -> "Config":
+        """Return a default config rooted at *root*."""
+        return Config(paths=Paths.from_root(root))
